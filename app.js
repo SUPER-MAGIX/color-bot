@@ -11,6 +11,31 @@ import {
 import { getRandomEmoji, DiscordRequest } from './utils.js';
 import { getShuffledOptions, getResult } from './game.js';
 
+//ngrok integration
+import ngrok from '@ngrok/ngrok';
+
+async function startTunnel() {
+    try {
+        const session = await new ngrok.SessionBuilder()
+            .authtoken("YOUR_AUTHTOKEN_HERE") // Replace with your token
+            .connect();
+
+        const tunnel = await session.httpEndpoint()
+            .listen();
+
+        console.log(`Ngrok Tunnel Active: ${tunnel.url()}`);
+        
+        // This routes the public traffic directly to your port 3000
+        await tunnel.forward("localhost:3000");
+
+    } catch (err) {
+        console.error("Ngrok failed to launch natively:", err);
+    }
+}
+
+startTunnel();
+
+
 // Create an express app
 const app = express();
 // Get port, or default to 3000
