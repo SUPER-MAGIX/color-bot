@@ -17,7 +17,7 @@ import ngrok from '@ngrok/ngrok';
 async function startTunnel() {
     try {
         const session = await new ngrok.SessionBuilder()
-            .authtoken("YOUR_AUTHTOKEN_HERE") // Replace with your token
+            .authtoken(process.env.NGROK_TOKEN) // Replace with your token
             .connect();
 
         const tunnel = await session.httpEndpoint()
